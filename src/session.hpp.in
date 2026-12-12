@@ -1,0 +1,2 @@
+#pragma once
+inline constexpr char sessionSource[] = R"GLUA(@SESSION_SOURCE@)GLUA";

@@ -1,0 +1,12 @@
+/build/
+/dist/
+/dist-auto/
+/profile/
+/scripts/
+/.vs/
+*.log
+*.mdmp
+*.dmp
+*.user
+/*.zip
+/*.bundle

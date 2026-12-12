@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src 'none'">
+<title>GLua Studio</title>
+<link rel="stylesheet" href="codemirror.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="codemirror.js"></script>
+<script defer src="searchcursor.js"></script>
+<script defer src="lucide.min.js"></script>
+<script defer src="glua.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header id="bar"><span class="logo"><i data-lucide="code-xml"></i></span><b>GLua Studio</b><span>/</span><span>Рабочее пространство</span>
+<div class="spacer"></div><button id="min" title="Свернуть"><i data-lucide="minus"></i></button><button id="max" title="Развернуть"><i data-lucide="square"></i></button><button id="close" title="Закрыть"><i data-lucide="x"></i></button></header>
+<aside id="left">
+<nav>
+<button class="active" data-page="editor"><i data-lucide="code-xml"></i>Редактор</button>
+<button data-page="library"><i data-lucide="folder"></i>Мои скрипты</button>
+<button data-page="history"><i data-lucide="clock"></i>История</button>
+<button data-page="settings"><i data-lucide="sun"></i>Настройки</button>
+</nav>
+<div class="label">Файлы<button class="spacer add" title="Новый файл"><i data-lucide="plus"></i></button></div>
+<button id="project"><i data-lucide="chevron-down"></i><i data-lucide="folder"></i>Мой проект</button>
+<div id="files"></div>
+<button id="quick"><b>Быстрый запуск</b><small>Ctrl + Enter · выполнить</small></button>
+</aside>
+<main>
+<section class="toolbar">
+<div><h1>Редактор</h1><small id="desc">Пишите и запускайте Lua-скрипты</small></div>
+<div class="spacer"></div>
+<button class="connect"><i data-lucide="plug"></i><span>Подключить</span></button>
+<button class="primary" id="run"><i data-lucide="play"></i>Выполнить</button>
+</section>
+<section id="editor" class="page">
+<div class="tabrow"><div id="tabs"></div><button class="add" title="Новый файл"><i data-lucide="plus"></i></button></div>
+<div id="code"><div id="search" hidden><input id="query" placeholder="Поиск"><button id="prev" title="Назад">↑</button><button id="next" title="Далее">↓</button><button id="hide" title="Закрыть">×</button></div></div>
+<button id="diagnostic" hidden></button>
+</section>
+<section id="library" class="page" hidden><button class="add primary"><i data-lucide="plus"></i>Новый скрипт</button><div id="cards"></div></section>
+<section id="history" class="page" hidden><button id="lastDump"><i data-lucide="file-search"></i>Последний дамп игры</button><div id="entries"></div></section>
+<section id="settings" class="page" hidden>
+<label>Папка Garry’s Mod</label><div class="row"><input id="gamepath" spellcheck="false"><button id="apply">Применить</button></div>
+<label>Размер шрифта редактора <input id="size" type="number" min="9" max="24" value="10"></label>
+<label><input type="checkbox" id="wrap">Перенос длинных строк</label>
+<label><input type="checkbox" id="check" checked>Проверять синтаксис при вводе</label>
+<label><input type="checkbox" id="persist" checked>Хранить историю запусков на этом компьютере</label>
+<button id="erase">Очистить историю</button>
+</section>
+<section id="console"><div class="consolebar"><i data-lucide="terminal"></i><b>Консоль</b><button class="spacer" id="clear">Очистить<i data-lucide="trash-2"></i></button></div><div id="log"></div></section>
+</main>
+<aside id="right">
+<div class="label">Сессия<button class="spacer" id="info" title="Как подключиться"><i data-lucide="info"></i></button></div>
+<div class="box"><b class="status dot">Не подключено</b><p id="hint">Подключитесь к игре, чтобы запустить скрипт.</p><button class="connect"><span>Подключить</span></button></div>
+<div class="label">Информация</div>
+<dl><dt>Игра</dt><dd>Garry’s Mod</dd><dt>Статус</dt><dd id="state">Ожидание</dd><dt>Среда</dt><dd id="env">Lua</dd></dl>
+<div class="label">Горячие клавиши</div>
+<dl id="shortcuts"><dt>Выполнить</dt><dd>Ctrl Enter</dd><dt>Сохранить</dt><dd>Ctrl S</dd><dt>Поиск</dt><dd>Ctrl F</dd></dl>
+</aside>
+<footer><span class="dot" id="footstate">Нет подключения</span><span>• Garry’s Mod</span><div class="spacer"></div><span>UTF-8</span><span id="lang">Lua</span><span id="pos">Стр 1, стлб 1</span><span>GLua Studio v1.1</span></footer>
+<dialog id="dialog"><h2></h2><p></p><input hidden id="filename" maxlength="96" spellcheck="false"><pre hidden></pre><div class="row"><button id="cancel" class="spacer">Отмена</button><button class="primary" id="confirm">ОК</button></div></dialog>
+</body></html>
